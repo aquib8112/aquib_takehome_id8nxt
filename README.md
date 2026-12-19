@@ -3,7 +3,7 @@
 A small checker that evaluates the factual claims in an AI answer against a supplied
 reference. Each claim receives a verdict, a short reason, and page-linked evidence.
 
-[Open the hosted demo](https://aquib8112--grounded-or-not-takehome-web.us-east.modal.run)
+[Open the hosted demo](https://aquib8112.github.io/aquib_takehome_id8nxt/)
 
 ## Try it
 
