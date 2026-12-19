@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Grounded — show me the evidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-mode="supported">
+  <header class="site-header">
+    <a class="brand" href="#supported" aria-label="Grounded home">grounded<span>.</span></a>
+  </header>
+
+  <main class="page">
+    <nav class="mode-tabs" aria-label="Choose an example or check your answer">
+      <button type="button" class="mode-tab supported" data-mode="supported" aria-pressed="true"><span class="tab-symbol" aria-hidden="true">✓</span>Supported</button>
+      <button type="button" class="mode-tab unsupported" data-mode="unsupported" aria-pressed="false"><span class="tab-symbol" aria-hidden="true">×</span>Unsupported</button>
+      <button type="button" class="mode-tab mixed" data-mode="mixed" aria-pressed="false"><span class="tab-symbol" aria-hidden="true">±</span>Mixed</button>
+      <button type="button" class="mode-tab custom" data-mode="custom" aria-pressed="false">Check your answer<span aria-hidden="true" class="custom-plus">+</span></button>
+    </nav>
+
+    <section id="example-panel" aria-labelledby="example-title">
+      <header class="example-intro">
+        <h1 id="example-title">Supported example</h1>
+        <p>HDFC ERGO &middot; Optima Secure+ brochure <span class="meta-divider">/</span> <span id="example-page-label">Original page 4</span></p>
+      </header>
+
+      <div class="reading-layout">
+        <article class="answer-reading" aria-labelledby="answer-heading">
+          <p class="section-label" id="answer-heading">AI ANSWER</p>
+          <blockquote id="fixed-answer" class="answer-copy"></blockquote>
+        </article>
+        <aside class="reference-reading" id="example-reference" aria-labelledby="reference-label">
+          <p class="section-label" id="reference-label">REFERENCE</p>
+          <div id="reference-sections"></div>
+          <div class="source-links">
+            <details id="full-source">
+              <summary>Full page text</summary>
+              <div id="full-page-text" class="full-page-text"></div>
+            </details>
+          </div>
+        </aside>
+      </div>
+
+      <section class="example-judgment" aria-labelledby="judgment-heading">
+        <header class="example-output-header">
+          <div class="example-output-title"><h2 id="judgment-heading">Judgment</h2><span id="example-result-summary"></span></div>
+          <button id="toggle-example-json" class="json-toggle" type="button" aria-expanded="true" aria-controls="example-json">Hide JSON</button>
+        </header>
+        <pre id="example-json" class="example-json"><code id="example-json-content"></code></pre>
+        <p class="example-model-note">Recorded response &middot; DeepSeek V4.1 Flash</p>
+        <details id="example-breakdown" class="example-breakdown">
+          <summary>Readable claim breakdown</summary>
+          <div id="example-claims"></div>
+        </details>
+      </section>
+    </section>
+
+    <section id="custom-panel" aria-labelledby="custom-title" hidden>
+      <header class="case-intro">
+        <p class="eyebrow">YOUR DOCUMENT / YOUR ANSWER</p>
+        <h1 id="custom-title">Put an answer to the test.</h1>
+        <p class="intro-description">Bring a PDF or paste the source. See which claims it can actually support.</p>
+      </header>
+      <div class="custom-editors">
+        <section id="source-panel" class="editor" aria-labelledby="source-title">
+          <p class="section-label" id="source-title">REFERENCE DOCUMENT</p>
+          <div class="source-actions">
+            <label class="button upload-button">Upload PDF<input id="pdf-file" type="file" accept="application/pdf,.pdf"></label>
+            <button class="button" id="paste-text" type="button">Paste text</button>
+          </div>
+          <p class="field-note" id="source-status" role="status">Upload your PDF or paste reference text to begin.</p>
+          <div id="pdf-source" hidden>
+            <div class="page-toolbar">
+              <label for="page-select">Page</label><select id="page-select" aria-label="Reference page"></select>
+              <div class="view-buttons" role="group" aria-label="Source view">
+                <button class="text-button" type="button" id="text-view" aria-pressed="true">Text</button>
+                <button class="text-button" type="button" id="pdf-view" aria-pressed="false">PDF</button>
+              </div>
+            </div>
+            <pre id="page-text" class="page-text" aria-label="Extracted reference page"></pre>
+            <iframe id="pdf-preview" title="Original PDF reference" hidden></iframe>
+          </div>
+          <div id="pasted-source" hidden>
+            <label class="field-note" for="reference">Your pasted reference is page 1.</label>
+            <textarea id="reference" rows="12" placeholder="Paste the reference text…"></textarea>
+          </div>
+        </section>
+        <section class="editor" aria-labelledby="custom-answer-heading">
+          <label class="section-label" id="custom-answer-heading" for="answer">AI ANSWER TO CHECK</label>
+          <textarea id="answer" rows="10" placeholder="Paste the answer you want to check…" spellcheck="false"></textarea>
+          <div class="run-row"><button class="primary-button" id="check-button" type="button">Check this answer</button><span id="status" role="status"></span></div>
+          <p class="field-note">The reference and answer are sent to the judge when you check. Uploaded PDFs are not saved.</p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </section>
+      </div>
+      <section class="custom-results" aria-labelledby="results-title" aria-live="polite">
+        <header class="judgment-header"><h2 id="results-title">Claim verdicts</h2><p id="summary">Your results will appear here.</p></header>
+        <p id="stale-note" class="field-note" hidden>Inputs changed. Check the answer again to update these results.</p>
+        <div id="claim-results"></div>
+        <details class="json-details"><summary>View JSON response</summary><pre id="json-output">No result yet.</pre></details>
+      </section>
+    </section>
+
+    <footer aria-hidden="true"></footer>
+    <noscript><p class="error">Enable JavaScript to view the examples and check your answer.</p></noscript>
+  </main>
+</body>
+</html>
