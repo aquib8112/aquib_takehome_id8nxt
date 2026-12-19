@@ -9,7 +9,7 @@ reference. Each claim receives a verdict, a short reason, and page-linked eviden
 
 - **Supported, Unsupported, Mixed:** three fixed examples using original brochure
   pages 4, 8, and 9. Their reference text, answers, and recorded DeepSeek judgments
-  are stored in [doc/app.js](doc/app.js). JSON is visible by default and can be hidden.
+  are stored in [docs/app.js](docs/app.js). JSON is visible by default and can be hidden.
   Viewing these examples makes no API calls.
 - **Check your answer:** starts empty. Upload your own text-based PDF or paste a
   reference, enter an answer, and run a live check. The JSON opens automatically.

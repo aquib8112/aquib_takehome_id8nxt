@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 LOCAL_ROOT = Path(__file__).resolve().parent.parent
-ROOT = Path("/app") if Path("/app/doc").is_dir() else LOCAL_ROOT
+ROOT = Path("/app") if Path("/app/docs").is_dir() else LOCAL_ROOT
 DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214"
 load_dotenv(Path(__file__).with_name(".env"))
 
@@ -200,7 +200,7 @@ def check(payload: JudgeRequest):
 
 
 # Only this directory is public. The .env and Python source are never served.
-api.mount("/", StaticFiles(directory=ROOT / "doc", html=True), name="frontend")
+api.mount("/", StaticFiles(directory=ROOT / "docs", html=True), name="frontend")
 
 if __name__ == "__main__":
     import uvicorn
@@ -211,7 +211,7 @@ else:
     image = (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("fastapi", "uvicorn", "pymupdf", "requests", "pydantic", "python-dotenv")
-        .add_local_dir(LOCAL_ROOT / "doc", "/app/doc")
+        .add_local_dir(LOCAL_ROOT / "docs", "/app/docs")
     )
     secret = modal.Secret.from_dotenv(Path(__file__).parent) if modal.is_local() else modal.Secret.from_dict({})
     app = modal.App("grounded-or-not-takehome")
