@@ -10,6 +10,7 @@ import pymupdf
 import requests
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -143,6 +144,12 @@ def judge_answer(pages: list[Page], answer: str, *, model: str | None = None) ->
 
 
 api = FastAPI(title="Grounded or not")
+api.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://aquib8112.github.io"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 def extract_pages(data: bytes) -> dict:

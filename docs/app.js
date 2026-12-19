@@ -214,9 +214,16 @@ function setBusy(value, message = "") {
   $("status").textContent = message;
   $("check-button").textContent = value ? "Working..." : "Check this answer";
 }
+const API_BASE = location.hostname === "aquib8112.github.io"
+  ? "https://aquib8112--grounded-or-not-takehome-web.us-east.modal.run"
+  : "";
+
 async function request(url, options = {}) {
   if (location.protocol === "file:") throw new Error("Start the Python app to use the custom checker.");
-  const response = await fetch(url, options);
+  const response = await fetch(API_BASE + url, options);
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error(`The server returned an unexpected response (HTTP ${response.status}). Please reload the page and try again.`);
+  }
   const data = await response.json();
   if (!response.ok) {
     throw new Error(typeof data.detail === "string" ? data.detail : "Please check the reference and answer.");

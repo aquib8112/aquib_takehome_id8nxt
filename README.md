@@ -5,6 +5,9 @@ reference. Each claim receives a verdict, a short reason, and page-linked eviden
 
 [Open the hosted demo](https://aquib8112.github.io/aquib_takehome_id8nxt/)
 
+GitHub Pages hosts the frontend. Custom PDF uploads and answer checks call the
+Modal API, which permits requests from this GitHub Pages origin through CORS.
+
 ## Try it
 
 - **Supported, Unsupported, Mixed:** three fixed examples using original brochure
